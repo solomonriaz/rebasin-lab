@@ -1,7 +1,10 @@
 # rebasin-lab
 
-**Weight-space geometry, permutation symmetries, and model merging—from scratch in PyTorch.**
-Exact **Git Re-Basin** (Weight & Activation Matching via Hungarian LSA), **REPAIR** deep variance-collapse correction, **Pre-LN Transformer** attention-head & FFN permutation surgery, 2D loss-landscape slices, and an honest benchmark of **Naive Average**, **Task Arithmetic**, **TIES-Merging**, **DARE**, and **Re-Basin + REPAIR** across disjoint non-IID tasks.
+**Merges two trained neural networks into one by lining up their neurons first.**
+
+Two networks can learn the same task with their neurons in a different order, so averaging their weights gives nonsense. Averaged directly, the two networks here drop to 39.6% accuracy. After matching the neurons and correcting the signal strength, the merged network reaches 93.9%, about the same as each one alone. The same trick fails on the small transformer tested here, and the results show that too.
+
+Under the hood: Git Re-Basin, REPAIR, and comparisons with Task Arithmetic, TIES and DARE.
 
 ![CI](https://github.com/solomonriaz/rebasin-lab/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
