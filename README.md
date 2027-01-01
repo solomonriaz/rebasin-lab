@@ -18,10 +18,10 @@ Under the hood: Git Re-Basin, REPAIR, and comparisons with Task Arithmetic, TIES
 
 ## Key Findings
 
-1. **Linear mode connectivity achieved (`43×` lower loss barrier, `+54.3` pts midpoint accuracy).** Two independently initialized 3-layer ReLU MLPs (`A = 94.1%`, `B = 93.3%`) hit a **`1.371` loss barrier** (`39.6%` midpoint accuracy) under naive averaging. Hungarian Weight/Activation Matching drops the barrier to **`0.032`**, and **`AM + REPAIR` recovers `93.9%` midpoint accuracy**—matching the endpoints with zero retraining.
+1. **Linear mode connectivity achieved (`43×` lower loss barrier, `+54.3` pts midpoint accuracy).** Two independently initialized 3-layer ReLU MLPs (`A = 94.1%`, `B = 93.3%`) hit a **`1.371` loss barrier** (`39.6%` midpoint accuracy) under naive averaging. Hungarian Weight/Activation Matching drops the barrier to **`0.032`**, and **`AM + REPAIR` recovers `93.9%` midpoint accuracy**: matching the endpoints with zero retraining.
 2. **Deep variance collapse explained & fixed.** Naive weight averaging collapses pre-activation variance exponentially with depth: **`0.481 → 0.117 → 0.043`** (23× attenuation by Layer 3). Re-Basin alone still loses 28% variance (`0.824 → 0.783 → 0.717`); adding **REPAIR** restores **`0.993 → 0.985 → 0.982`**.
 3. **Just `32` unlabeled calibration examples suffice.** On `AM + REPAIR`, going from `n = 8 → 32` unlabeled samples collapses the barrier from **`0.754 → 0.050`** (`mid_acc: 75.7% → 91.7%`; `n = 512`: `0.032 / 93.9%`).
-4. **Width scaling (`W = 32 → 256`).** Aligned barriers shrink toward zero as width grows—at `W = 64` Weight Matching cuts the barrier **`340×` (`2.043 → 0.006`)**, and at `W = 256` to **`0.004`**.
+4. **Width scaling (`W = 32 → 256`).** Aligned barriers shrink toward zero as width grows: at `W = 64` Weight Matching cuts the barrier **`340×` (`2.043 → 0.006`)**, and at `W = 256` to **`0.004`**.
 5. **Honest Transformer negative result.** Even though our attention-head + FFN permutation operator is verified **exact to `1e-5`**, naive per-block weight matching *without* aligning the residual-stream basis or within-head $GL(d_h)$ QK/VO gauge fails to flatten a 4-head, 2-layer Pre-LN Transformer (`naive = 0.285 / 21.9%` vs. `aligned = 0.383 / 24.3%`).
 6. **Disjoint non-IID multi-task merging (`task-vector cos = 0.060`).** Merging Task A (classes 0–4) and Task B (classes 5–9) from a **shared base**, `naive_avg` reaches `77.5%` (`A=61.6%, B=93.4%`) while `TIES (d=0.4)` yields the most balanced split (`86.0% / 63.2%`, `74.6%`). Merging **independently initialized** specialists (no shared base!), `indep_rebasin_repair` lifts accuracy **`+26.6 pts`** over naive averaging (`33.5% → 60.1%`).
 
@@ -104,4 +104,4 @@ rebasin-lab plot --report-json results/benchmark.json --assets-dir assets
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
